@@ -1,0 +1,39 @@
+Welcome to the kadai1 wiki!
+$ ターミナルにて
+rails g model Join user_id:integer event_id:integer
+rails db:migrate	
+
+$showアクションにて
+@join=Join.find_by(user_id: current_user.id , event_id: params[:id])  #追加部分
+
+$showビューにて
+#参加者リストのリンク→memberアクションへ
+<% if @join %>
+#脱退→eventpage#exitへ飛ぶ。(idも送信すること)
+<% else %>
+#参加→eventpage#joinへ飛ぶ。(idも送信すること)
+<% end %>
+
+$joinアクションにて
+join=Join.new(user_id: current_user.id)
+join.event_id=params[:id]
+join.save
+#redirect
+
+$exitアクションにて
+join=Join.find_by(user_id: current_user.id , event_id:params[id])
+join.destroy
+#redirect
+
+$ memberアクションにて
+joins=Join.where(event_id: params[:id])
+i=0, @memberlists[]
+joins.each do | j | 
+@memberlists[i]=User.find_by(id:j.user_id)
+i+=1
+end
+
+$memberlistビューにて
+<% @memberlists.each do |m| %>
+  puts m.name
+<% end %>

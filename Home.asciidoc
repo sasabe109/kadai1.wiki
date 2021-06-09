@@ -38,3 +38,10 @@ $ 現在の日付から30日後までの日付を配列Select_dateに格納
 require 'date'
 start_date = Date.today , end_date = start_date+30
 (start_date..end_date).to_Selectdate
+
+$ 日程調整ページの作成
+上記の続き。..
+Selectdate.each do |s|
+  s.strftime("%-m月%-d日")
+  label="#{s}"
+  radio button

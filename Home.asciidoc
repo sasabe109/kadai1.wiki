@@ -8,7 +8,8 @@ $ eventテーブルにflagカラムを追加
 rails g migration AddFlagToEvents flag:integer
 rails db:migrate
 
-$ showビューの管理者権限コマンド
+$ showビューの管理者権限コマンドに以下の２文を追加
+<% if @event.presenter_id == current_user.id && @event.flag.nil? %>
 <%= button_to("このイベントを終了する","/close_event/#{@event.id}") %>
 
 $ routes
@@ -19,3 +20,6 @@ def close
   @event=Event.find_by(id:params[:id])
   @event.flag="1"
 end
+
+$showビューの参加脱退の記述部において一番外側に書く
+<% if @event.flag.nil? %>   <% end %>

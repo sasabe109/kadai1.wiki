@@ -29,7 +29,7 @@ $myeventビューにてif制限追加
 ----------------------------------------------------------------------------------------------------------------------------
 $ カラム名を変更する　date　→　start_time
 変更前にdbのマイグレーション状況の確認をする→ rails db:migrate:status
-up状態のファイルは変更不可なので、Eventテーブル作成時点まで全てdown状態にする→ rails db:rollback STEP=3
+up状態のファイルは変更不可なので、Eventテーブル作成時点まで全てdown状態にする→ rails db:rollback STEP=4
 down状態にできたら、今度はカラム変更のファイルを作る→rails g migration rename_date_column_to_events
 ファイルが生成されたら、そこのchangeメソッドに追記する→ rename_column :events, :date, :start_time
 最後にもろとも  rails db:migrate  完了

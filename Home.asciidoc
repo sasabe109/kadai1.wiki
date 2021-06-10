@@ -1,32 +1,5 @@
 Event消去時の不整合をなくす。イベントに終了の概念を付与する
 ------------------------------------------------------------------------------------------------------------------------------
-$ destroyアクションにて,一番最初に追加
-@join=Join.where(event_id:params[:id])  #削除前に全員脱退させる
-@join.destroy
------------------------------------------------------------------------------------------------------------------------------------------
-$ eventテーブルにflagカラムを追加
-rails g migration AddFlagToEvents flag:integer
-rails db:migrate
-
-$ showビューの管理者権限コマンドに以下の２文を追加
-<% if @event.presenter_id == current_user.id && @event.flag.nil? %>
-<%= button_to("このイベントを終了する","/close_event/#{@event.id}") %>
-
-$ routes
-get 'close_event' , to: 'eventpage#close'
-
-$ eventコントローラーにてcloseアクションを追加
-def close
-  @event=Event.find_by(id:params[:id])
-  @event.flag="1"
-end
-
-$showビューの参加脱退の記述部において一番外側に書く
-<% if @event.flag.nil? %>   <% end %>
-
-$myeventビューにてif制限追加
-<% if m.flag.nil? %>  <% end %>
-----------------------------------------------------------------------------------------------------------------------------
 $ カラム名を変更する　date　→　start_time
 変更前にdbのマイグレーション状況の確認をする→ rails db:migrate:status
 up状態のファイルは変更不可なので、Eventテーブル作成時点まで全てdown状態にする→ rails db:rollback STEP=4
@@ -34,14 +7,16 @@ down状態にできたら、今度はカラム変更のファイルを作る→r
 ファイルが生成されたら、そこのchangeメソッドに追記する→ rename_column :events, :date, :start_time
 最後にもろとも  rails db:migrate  完了
 ----------------------------------------------------------------------------------------------------------------------------
-$ 現在の日付から30日後までの日付を配列Select_dateに格納
+$日程調整のアクション
 require 'date'
-start_date = Date.today , end_date = start_date+30
+@event=Event.find_by(id:params[:id])
+start_date=@event.created_at , end_date = start_date+30
 (start_date..end_date).to_Selectdate
+@select_date=Selectdate       #　配列を定義
 
 $ 日程調整ページの作成
 上記の続き。..
-Selectdate.each do |s|
+@select_date.each do |s|
   s.strftime("%-m月%-d日")
   label="#{s}"
   radio button

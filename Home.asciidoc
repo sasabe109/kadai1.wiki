@@ -29,3 +29,6 @@ user_key=current_user.id , event_key=params[:id]
 @plan_day.date=                       #ここの２項で一意的なタプルが生成される
 @plan_day.status=
 @plan_day.save
+
+
+https://code-kitchen.dev/html/input-radio/

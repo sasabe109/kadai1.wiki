@@ -25,6 +25,9 @@ $ 日程調整ページの作成
   <label>
   <input type="radio" name="status" value="不可">　不可
   </label>
+  <label>
+  <input type="radio" name="status" value="不明">　不明
+  </label>
 <% end %>
 
 $ 日程調整の記録を保存するアクション

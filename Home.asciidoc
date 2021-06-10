@@ -12,7 +12,7 @@ require 'date'
 @event=Event.find_by(id:params[:id])
 start_date=@event.created_at , end_date = start_date+30
 (start_date..end_date).to_Selectdate
-@select_date=Selectdate       #　配列を定義
+@select_date=Selectdate       #　datetime型の配列を定義
 
 $ 日程調整ページの作成
 上記の続き。..

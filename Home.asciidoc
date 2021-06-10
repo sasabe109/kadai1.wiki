@@ -16,10 +16,16 @@ start_date=@event.created_at , end_date = start_date+30
 
 $ 日程調整ページの作成
 上記の続き。..
-@select_date.each do |s|
+<% @select_date.each do |s| %>
   s.strftime("%-m月%-d日")
-  label="#{s}"
-  radio button
+  <%= s %>
+  <label>
+  <input type="radio" name="status" value="可能">　可能
+  </label>
+  <label>
+  <input type="radio" name="status" value="不可">　不可
+  </label>
+<% end %>
 
 $ 日程調整の記録を保存するアクション
 user_key=current_user.id , event_key=params[:id]

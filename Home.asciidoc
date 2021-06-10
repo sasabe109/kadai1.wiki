@@ -20,3 +20,12 @@ $ 日程調整ページの作成
   s.strftime("%-m月%-d日")
   label="#{s}"
   radio button
+
+$ 日程調整の記録を保存するアクション
+user_key=current_user.id , event_key=params[:id]
+
+#各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
+@plan_day=Planning.new(user_id:user_key , event_id:event_key)
+@plan_day.date=                       #ここの２項で一意的なタプルが生成される
+@plan_day.status=
+

@@ -28,4 +28,4 @@ user_key=current_user.id , event_key=params[:id]
 @plan_day=Planning.new(user_id:user_key , event_id:event_key)
 @plan_day.date=                       #ここの２項で一意的なタプルが生成される
 @plan_day.status=
-
+@plan_day.save

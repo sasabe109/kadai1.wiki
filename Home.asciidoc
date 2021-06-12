@@ -24,16 +24,6 @@ $ 日程調整ページの作成
   <br>
 <% end %>
 
-$ 日程調整の記録を保存するアクション
-user_key=current_user.id , event_key=params[:id]
-
-#各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
-@plan_day=Planning.new(user_id:user_key , event_id:event_key)
-@plan_day.date=                       #ここの２項で一意的なタプルが生成される
-@plan_day.status=
-@plan_day.save
-
-
 https://code-kitchen.dev/html/input-radio/
 ------------------------------------------------------------------------------------------------------------------
 $ 日程配列のエラー対策
@@ -56,3 +46,15 @@ end_day=start_day +10.day
 3. timezoneを再設定
 config.time_zone = 'Tokyo'   #config / application.rb
 --------------------------------------------------------------------------------------------------------------------------------
+$ 日程調整の記録を保存するアクション
+def decide_date
+   user_key=current_user.id , event_key=params[:id]
+
+   #各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
+   params[:datelist].each do | di1,di2 |
+      @plan_day=Planning.new(user_id:user_key , event_id:event_key )
+      @plan_day.date=                       #ここの２項で一意的なタプルが生成される
+      @plan_day.status=
+      @plan_day.save
+   end
+end

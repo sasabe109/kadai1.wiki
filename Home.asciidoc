@@ -87,7 +87,7 @@ def result
   # @select_date配列を定義
   @event=Event.find_by(id:params[:id])
   @get_count = Count.where(event_id:params[:id])   #指定のイベントに対するカウントテーブルの有無を確認
-  if @get_count[0].nil?                              #無ければ、そのイベントに対する集計用のテーブルを新作成し全て0を代入
+  if @get_count.nil?                              #無ければ、そのイベントに対する集計用のテーブルを新作成し全て0を代入
        for i in 0..30 do
            @get_count=Count.new(event_id:params[:id] , datenum:i , user_count:0)
            @get_count.save

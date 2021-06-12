@@ -111,5 +111,5 @@ $ 日程調整の集計状況を表示するビュー planning_result.html.erb
 <% end %>
 <%= button_to("自分も回答する","/match_day/#{@event.id}") %>
 <% if @event.presenter_id == current_user.id %>
-    <%= button_to("日程調整を終了する","/close_match_day/#{@event.id}") %>
+    <%= button_to("日程調整を締め切る","/close_match_day/#{@event.id}") %>
 <% end %>

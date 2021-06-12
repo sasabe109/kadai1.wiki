@@ -53,10 +53,14 @@ $　planningテーブル作成
 rails g model Planning event_id:integer user_id:integer datenum:integer strdate:string status:integer
 rails db:migrate
 
+$ countテーブル作成
+rails g model Count event_id:integer datenum:integer user_count:integer
+rails db:migrate
 
 $ 日程調整の記録を保存するアクション
 def decide_date
    user_key=current_user.id , event_key=params[:id]
+
    i=0
    #各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
    params[:datelist].each do | di1,di2 |
@@ -64,6 +68,17 @@ def decide_date
       @get_day.save                 #最後の２項で一意的なレコードが生成される
       i +=1
    end
+   
+   @count=Count.where(event_id:event_key)
+   j=0
+   params[:datelist].each do | di1,di2 |
+      if di2==1
+         @count[j].user_count +=1
+         @count.save
+      end
+      j += 1
+   end
+
    redirect_to("/planning/result")
 end
 
@@ -71,9 +86,13 @@ $ 集計状況を表示するページ用のアクション
 def result
   # @select_date配列を定義
   @event=Event.find_by(id:params[:id])
-  @get_event_info = Planning.where(event_id:params[:id])
-  @get_day_info =[]
-  
+  @get_count = Count.where(event_id:params[:id])   #指定のイベントに対するカウントテーブルの有無を確認
+  if @get_count[0].nil?                              #無ければ、そのイベントに対する集計用のテーブルを新作成し全て0を代入
+       for i in 0..30 do
+           @get_count=Count.new(event_id:params[:id] , datenum:i , user_count:0)
+           @get_count.save
+       end
+  end    
 end
 
 $ 日程調整の集計状況を表示するビュー planning_result.html.erb
@@ -85,7 +104,7 @@ $ 日程調整の集計状況を表示するビュー planning_result.html.erb
 <% j=0 %>
 <% @select_date.each do |date| %>
    <%= date.strftime("%-m/%-d") %>
-   ###人数###
+   <%= @get_count[j].user_count %>
    <br>
    <% j+=1 %>
 <% end %>

@@ -55,7 +55,7 @@ def decide_date
 
    #各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
    params[:datelist].each do | di1,di2 |
-      @plan_day=Planning.new(user_id:user_key , event_id:event_key ,strdate:di1 ,status:di2)
-      @plan_day.save                 #最後の２項で一意的なレコードが生成される
+      @get_day=Planning.new(user_id:user_key , event_id:event_key ,strdate:di1 ,status:di2)
+      @get_day.save                 #最後の２項で一意的なレコードが生成される
    end
 end

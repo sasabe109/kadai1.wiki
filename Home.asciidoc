@@ -69,12 +69,12 @@ def decide_date
       i +=1
    end
    
-   @count=Count.where(event_id:event_key)
+   @counts=Count.where(event_id:event_key)
    j=0
    params[:datelist].each do | di1,di2 |
       if di2==1
-         @count[j].user_count +=1
-         @count.save
+         @counts[j].user_count += 1
+         @counts[j].save
       end
       j += 1
    end

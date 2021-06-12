@@ -7,13 +7,6 @@ down状態にできたら、今度はカラム変更のファイルを作る→r
 ファイルが生成されたら、そこのchangeメソッドに追記する→ rename_column :events, :date, :start_time
 最後にもろとも  rails db:migrate  完了
 ----------------------------------------------------------------------------------------------------------------------------
-$日程調整のアクション
-require 'date'
-@event=Event.find_by(id:params[:id])
-start_date=@event.created_at , end_date = start_date+30
-(start_date..end_date).to_Selectdate
-@select_date=Selectdate       #　datetime型の配列を定義
-
 $ 日程調整ページの作成
 上記の続き。..
 <% @select_date.each do |s| %>

@@ -69,8 +69,11 @@ end
 
 $ 集計状況を表示するページ用のアクション
 def result
-  @get_event_info = Planning.where(event_id:params[:id])
+  # @select_date配列を定義
   @event=Event.find_by(id:params[:id])
+  @get_event_info = Planning.where(event_id:params[:id])
+  @get_day_info =[]
+  
 end
 
 $ 日程調整の集計状況を表示するビュー planning_result.html.erb
@@ -79,4 +82,14 @@ $ 日程調整の集計状況を表示するビュー planning_result.html.erb
 <P>企画内容</P>
 <%= @event.content %>
 <p>日程状況</p>
-@get_event_info
+<% j=0 %>
+<% @select_date.each do |date| %>
+   <%= date.strftime("%-m/%-d") %>
+   ###人数###
+   <br>
+   <% j+=1 %>
+<% end %>
+<%= button_to("自分も回答する","/match_day/#{@event.id}") %>
+<% if @event.presenter_id == current_user.id %>
+    <%= button_to("日程調整を終了する","/close_match_day/#{@event.id}") %>
+<% end %>

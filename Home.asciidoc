@@ -57,7 +57,7 @@ rails db:migrate
 $ 日程調整の記録を保存するアクション
 def decide_date
    user_key=current_user.id , event_key=params[:id]
-   i=0;
+   i=0
    #各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
    params[:datelist].each do | di1,di2 |
       @get_day=Planning.new(user_id:user_key , event_id:event_key ,datenum:i , strdate:di1 ,status:di2)

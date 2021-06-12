@@ -53,4 +53,6 @@ start_day2.to_date         # date型に変形し上と同様
 ②+10day をして範囲オブジェクト
 end_day=start_day +10.day
 
+3. timezoneを再設定
+config.time_zone = 'Tokyo'   #config / application.rb
 --------------------------------------------------------------------------------------------------------------------------------

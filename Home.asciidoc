@@ -45,6 +45,9 @@ end_day=start_day +10.day
 
 3. timezoneを再設定
 config.time_zone = 'Tokyo'   #config / application.rb
+
+4. 文字列→タイムクラスに変形
+
 --------------------------------------------------------------------------------------------------------------------------------
 $ 日程調整の記録を保存するアクション
 def decide_date
@@ -52,9 +55,7 @@ def decide_date
 
    #各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
    params[:datelist].each do | di1,di2 |
-      @plan_day=Planning.new(user_id:user_key , event_id:event_key )
-      @plan_day.date=                       #ここの２項で一意的なタプルが生成される
-      @plan_day.status=
-      @plan_day.save
+      @plan_day=Planning.new(user_id:user_key , event_id:event_key ,strdate:di1 ,status:di2)
+      @plan_day.save                 #最後の２項で一意的なレコードが生成される
    end
 end

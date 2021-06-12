@@ -49,6 +49,14 @@ config.time_zone = 'Tokyo'   #config / application.rb
 4. 文字列→タイムクラスに変形
 
 --------------------------------------------------------------------------------------------------------------------------------
+$　planningテーブル作成
+rails g model Planning event_id:integer user_id:integer strdate:string status:integer
+rails db:migrate
+
+$ countテーブルの作成
+rails g model Count event_id:integer strdate:string counter:integer
+rails db:migrate
+
 $ 日程調整の記録を保存するアクション
 def decide_date
    user_key=current_user.id , event_key=params[:id]
@@ -58,4 +66,12 @@ def decide_date
       @get_day=Planning.new(user_id:user_key , event_id:event_key ,strdate:di1 ,status:di2)
       @get_day.save                 #最後の２項で一意的なレコードが生成される
    end
+
+   params[:datelist].each do |di1,di2|
+      @count_join_user=Count.new(event_id:event_key , strdate:di1) 
+      if @count_join_user.counter.nil?
+          @count_join_user.counter=0
+      end
+          @count_join_user.counter +=1
+
 end

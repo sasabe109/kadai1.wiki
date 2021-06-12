@@ -105,7 +105,7 @@ $ 日程調整の集計状況を表示するビュー planning_result.html.erb
 <% j=0 %>
 <% @select_date.each do |date| %>
    <%= date.strftime("%-m/%-d") %>
-   <%= @get_count[j].user_count %>
+   <%= @get_counts[j].user_count %>
    <br>
    <% j+=1 %>
 <% end %>

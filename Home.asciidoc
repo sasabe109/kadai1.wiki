@@ -26,22 +26,6 @@ $ 日程調整ページの作成
 
 https://code-kitchen.dev/html/input-radio/
 ------------------------------------------------------------------------------------------------------------------
-$ 日程配列のエラー対策
-1. timewithzoneのまま範囲オブジェクトに突っ込む
-start_day=event.created_at  # timewithzone型
-①  end_day = start_day.since(30.days)
-②  end_day = start_day + 30.day
-(start_day..end_day).to_a  #配列化
-
-2. datetime型に変形できているかを確認＆それぞれを範囲オブジェクトに突っ込む
-①変形の確認
-start_day=event.created_at  # timewithzone型
-start_day.to_datetime      # datetime型に変形し変わっているところを確認
-start_day2=event.created_at
-start_day2.to_date         # date型に変形し上と同様
-
-②+10day をして範囲オブジェクト
-end_day=start_day +10.day
 
 3. timezoneを再設定
 config.time_zone = 'Tokyo'   #config / application.rb

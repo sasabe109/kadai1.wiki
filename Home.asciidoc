@@ -11,11 +11,13 @@ $ アクションの追加
 def  close_match_day
    @event=Event.find_by(id:params[:id])
    @event.type=1       #type=nilなら日程調整期間、type=1なら日程調整期間終了
+   redirect_to("/show_event/#{@event.id}")
 end
 
 def open_match_day
    @event=Event.find_by(id:params[:id])
    @event.type=nil       #type=nilなら日程調整期間、type=1なら日程調整期間終了
+   redirect_to("/show_event/#{@event.id}")
 end
 
 

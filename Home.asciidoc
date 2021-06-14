@@ -1,4 +1,4 @@
-Event消去時の不整合をなくす。イベントに終了の概念を付与する
+日程調整を締め切る＋投稿機能
 ------------------------------------------------------------------------------------------------------------------------------
 $ カラム名を変更する　date　→　start_time
 変更前にdbのマイグレーション状況の確認をする→ rails db:migrate:status
@@ -7,93 +7,51 @@ down状態にできたら、今度はカラム変更のファイルを作る→r
 ファイルが生成されたら、そこのchangeメソッドに追記する→ rename_column :events, :date, :start_time
 最後にもろとも  rails db:migrate  完了
 ----------------------------------------------------------------------------------------------------------------------------
-$ 日程調整ページの作成
-上記の続き。..
-<% @select_date.each do |s| %>
-  s.strftime("%-m月%-d日")
-  <%= s %>
-  <label>
-  <input type="radio" name="status" value="可能">　可能
-  </label>
-  <label>
-  <input type="radio" name="status" value="不可">　不可
-  </label>
-  <label>
-  <input type="radio" name="status" value="不明">　不明
-  </label>
-  <br>
-<% end %>
-
-https://code-kitchen.dev/html/input-radio/
-------------------------------------------------------------------------------------------------------------------
-
-3. timezoneを再設定
-config.time_zone = 'Tokyo'   #config / application.rb
-
-4. 文字列→タイムクラスに変形
-
---------------------------------------------------------------------------------------------------------------------------------
-$　planningテーブル作成
-rails g model Planning event_id:integer user_id:integer datenum:integer strdate:string status:integer
-rails db:migrate
-
-$ countテーブル作成
-rails g model Count event_id:integer datenum:integer user_count:integer
-rails db:migrate
-
-$ 日程調整の記録を保存するアクション
-def decide_date
-   user_key=current_user.id , event_key=params[:id]
-
-   i=0
-   #各dateに対するstatusをセットでPlanningテーブルに受け渡し用の配列.each doで格納
-   params[:datelist].each do | di1,di2 |
-      @get_day=Planning.new(user_id:user_key , event_id:event_key ,datenum:i , strdate:di1 ,status:di2)
-      @get_day.save                 #最後の２項で一意的なレコードが生成される
-      i +=1
-   end
-   
-   @counts=Count.where(event_id:event_key)
-   j=0
-   params[:datelist].each do | di1,di2 |
-      if di2==1
-         @counts[j].user_count += 1
-         @counts[j].save
-      end
-      j += 1
-   end
-
-   redirect_to("/planning/result")
+$ アクションの追加
+def  close_match_day
+   @event=Event.find_by(id:params[:id])
+   @event.type=1       #type=nilなら日程調整期間、type=1なら日程調整期間終了
 end
 
-$ 集計状況を表示するページ用のアクション
-def result
-  # @select_date配列を定義
-  @event=Event.find_by(id:params[:id])
-  @get_counts = Count.where(event_id:params[:id])   #指定のイベントに対するカウントテーブルの有無を確認
-  if @get_counts.nil?                              #無ければ、そのイベントに対する集計用のテーブルを新作成し全て0を代入
-       for i in 0..30 do
-           @get_count=Count.new(event_id:params[:id] , datenum:i , user_count:0)
-           @get_count.save
-       end
-       @get_counts=Count.where(event_id:params[:id])
-  end    
+def open_match_day
+   @event=Event.find_by(id:params[:id])
+   @event.type=nil       #type=nilなら日程調整期間、type=1なら日程調整期間終了
 end
 
-$ 日程調整の集計状況を表示するビュー planning_result.html.erb
-<p>イベントタイトル</P>
-<%= @event.title %>
-<P>企画内容</P>
-<%= @event.content %>
-<p>日程状況</p>
-<% j=0 %>
-<% @select_date.each do |date| %>
-   <%= date.strftime("%-m/%-d") %>
-   <%= @get_counts[j].user_count %>
-   <br>
-   <% j+=1 %>
+
+$ リザルトビューに変更1
+<!-- 変更前　-->
+<% if @get_plans.empty? %>
+    <%= link_to("自分も回答する","/match_day/#{@event.id}") %>
+<% else %>
+    <%= link_to("回答を修正する","/match_day/#{@event.id}") %>
 <% end %>
-<%= button_to("自分も回答する","/match_day/#{@event.id}") %>
+↓
+<!-- 変更後　-->
+<% if @event.type.nil? %>   
+   <% if @get_plans.empty? %>
+       <%= link_to("自分も回答する","/match_day/#{@event.id}") %>
+   <% else %>
+       <%= link_to("回答を修正する","/match_day/#{@event.id}") %>
+   <% end %>
+<% else %>
+   "日程調整は締め切られています"
+<% end %>
+
+$ リザルトビューに変更2
+<!-- 変更前　-->
 <% if @event.presenter_id == current_user.id %>
-    <%= button_to("日程調整を締め切る","/close_match_day/#{@event.id}") %>
-<% end %>
+    <%= button_to("日程調整を一旦締め切る","/close_match_day/#{@event.id}") %>
+<% end %> 
+↓
+<!-- 変更後　-->
+<% if @event.presenter_id == current_user.id %>
+    <% if @event.type.nil? %>
+       <%= button_to("日程調整を一旦締め切る","/close_match_day/#{@event.id}") %>
+    <% else %>
+       <%= button_to("日程調整を再開","/open_match_day/#{@event.id}") %>
+<% end %> 
+
+-------------------------------------------------------------------------------------------------------------
+
+

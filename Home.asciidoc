@@ -57,5 +57,16 @@ $ リザルトビューに変更2
 $ ルーティング追加
 post 'open_match_day/:id' , to: 'eventpage#open_match_day'
 -------------------------------------------------------------------------------------------------------------
-
+<div class=posts>
+   <% @posts.each do |post| %>
+      <div class=post>
+         <div class=user_name %>
+            <%= @user.name %>
+         </div>   
+         < div class=content>
+            <%= post.content %>
+         </div>
+      </div>
+    <% end %>
+ </div>
 

@@ -10,13 +10,13 @@ down状態にできたら、今度はカラム変更のファイルを作る→r
 $ アクションの追加
 def  close_match_day
    @event=Event.find_by(id:params[:id])
-   @event.type=1       #type=nilなら日程調整期間、type=1なら日程調整期間終了
+   @event.decide_flag=1       #type=nilなら日程調整期間、type=1なら日程調整期間終了
    redirect_to("/show_event/#{@event.id}")
 end
 
 def open_match_day
    @event=Event.find_by(id:params[:id])
-   @event.type=nil       #type=nilなら日程調整期間、type=1なら日程調整期間終了
+   @event.flag=nil       #type=nilなら日程調整期間、type=1なら日程調整期間終了
    redirect_to("/show_event/#{@event.id}")
 end
 
@@ -30,7 +30,7 @@ $ リザルトビューに変更1
 <% end %>
 ↓
 <!-- 変更後　-->
-<% if @event.type.nil? %>   
+<% if @event.decide_flag.nil? %>   
    <% if @get_plans.empty? %>
        <%= link_to("自分も回答する","/match_day/#{@event.id}") %>
    <% else %>
@@ -48,7 +48,7 @@ $ リザルトビューに変更2
 ↓
 <!-- 変更後　-->
 <% if @event.presenter_id == current_user.id %>
-    <% if @event.type.nil? %>
+    <% if @event.decide_flag.nil? %>
        <%= button_to("日程調整を一旦締め切る","/close_match_day/#{@event.id}") %>
     <% else %>
        <%= button_to("日程調整を再開","/open_match_day/#{@event.id}") %>

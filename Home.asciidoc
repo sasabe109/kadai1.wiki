@@ -7,55 +7,28 @@ down状態にできたら、今度はカラム変更のファイルを作る→r
 ファイルが生成されたら、そこのchangeメソッドに追記する→ rename_column :events, :date, :start_time
 最後にもろとも  rails db:migrate  完了
 ----------------------------------------------------------------------------------------------------------------------------
-$ アクションの追加
-def  close_match_day
-   @event=Event.find_by(id:params[:id])
-   @event.decide_flag=1       #type=nilなら日程調整期間、type=1なら日程調整期間終了
-   redirect_to("/show_event/#{@event.id}")
-end
-
-def open_match_day
-   @event=Event.find_by(id:params[:id])
-   @event.flag=nil       #type=nilなら日程調整期間、type=1なら日程調整期間終了
-   redirect_to("/show_event/#{@event.id}")
-end
+$ event_imageカラムを追加
+rails g migration AddEvent_imageToEvents event_image:string
 
 
-$ リザルトビューに変更1
-<!-- 変更前　-->
-<% if @get_plans.empty? %>
-    <%= link_to("自分も回答する","/match_day/#{@event.id}") %>
-<% else %>
-    <%= link_to("回答を修正する","/match_day/#{@event.id}") %>
-<% end %>
-↓
-<!-- 変更後　-->
-<% if @event.decide_flag.nil? %>   
-   <% if @get_plans.empty? %>
-       <%= link_to("自分も回答する","/match_day/#{@event.id}") %>
-   <% else %>
-       <%= link_to("回答を修正する","/match_day/#{@event.id}") %>
-   <% end %>
-<% else %>
-   "日程調整は締め切られています"
-<% end %>
+$make_event, edit_eventビューに変更
+<%= form_tag("/create") do %>  ------->    <%= form_tag("/create",{multipart:true}) do %>
 
-$ リザルトビューに変更2
-<!-- 変更前　-->
-<% if @event.presenter_id == current_user.id %>
-    <%= button_to("日程調整を一旦締め切る","/close_match_day/#{@event.id}") %>
-<% end %> 
-↓
-<!-- 変更後　-->
-<% if @event.presenter_id == current_user.id %>
-    <% if @event.decide_flag.nil? %>
-       <%= button_to("日程調整を一旦締め切る","/close_match_day/#{@event.id}") %>
-    <% else %>
-       <%= button_to("日程調整を再開","/open_match_day/#{@event.id}") %>
-<% end %> 
+<input name="image" type="file">
 
-$ ルーティング追加
-post 'open_match_day/:id' , to: 'eventpage#open_match_day'
+
+$show_eventビューに変更
+<div class="event_image" >
+   <img src="<%= "/event_images/#{@event.image_name}" %>">
+</div>
+
+$create,(update)アクションに変更
+@event.event_image="#{@event.id}.jpg"
+image=params[:image]
+File.binwrite("public/event_images/#{@event.image_name}",image.read)
+
+
+
 -------------------------------------------------------------------------------------------------------------
 <div class=posts>
    <% @posts.each do |post| %>
